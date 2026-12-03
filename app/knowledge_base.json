@@ -1,0 +1,72 @@
+{
+  "tagline": "Practical, mentor-led training in Generative AI, Data Science, and Business Automation.",
+  "courses": [
+    {
+      "id": "ai-llm-engineering",
+      "name": "Applied AI & LLM Engineering",
+      "duration": "12 weeks (Live Weekend & Evening Batches)",
+      "fee_inr": "INR 34,999 (inclusive of GST; 3-month no-cost EMI available)",
+      "eligibility": "Basic Python familiarity and interest in building real-world AI applications.",
+      "syllabus": [
+        "LLM fundamentals, prompt engineering, and structured outputs",
+        "Retrieval-Augmented Generation (RAG) with vector search and evaluation",
+        "Function calling, tool-using AI agents, and Gemini / OpenAI API integrations",
+        "FastAPI deployment, latency optimization, and capstone production project"
+      ]
+    },
+    {
+      "id": "data-science-analytics",
+      "name": "Full-Stack Data Science & Machine Learning",
+      "duration": "16 weeks (Weekend Cohort + Weekly Mentor Labs)",
+      "fee_inr": "INR 42,000 (inclusive of GST; scholarship up to 15% for students)",
+      "eligibility": "Graduates or working professionals with basic mathematics and logical thinking.",
+      "syllabus": [
+        "Python for data analysis with NumPy, Pandas, and SQL querying",
+        "Exploratory data analysis, statistics, and storytelling dashboards",
+        "Supervised and unsupervised machine learning with scikit-learn",
+        "Model deployment, monitoring, and portfolio-ready business case studies"
+      ]
+    },
+    {
+      "id": "business-automation",
+      "name": "AI Business Process & Workflow Automation",
+      "duration": "8 weeks (Fast-Track Practical Program)",
+      "fee_inr": "INR 24,500 (inclusive of GST)",
+      "eligibility": "Founders, operations managers, analysts, and developers; no prior ML experience required.",
+      "syllabus": [
+        "Mapping repetitive business workflows: lead capture, CRM sync, and support triage",
+        "Building webhook APIs with FastAPI, SQLite, and email/notification pipelines",
+        "Integrating LLM classifiers and draft assistants with human-in-the-loop review",
+        "Deploying reliable low-cost automation services with logging and alerts"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do I receive a certificate and placement support?",
+      "answer": "Yes. Graduates receive a verifiable completion certificate after submitting their capstone project, along with resume reviews, GitHub portfolio feedback, and mock interviews."
+    },
+    {
+      "question": "Are classes live or recorded?",
+      "answer": "All cohorts include live instructor-led sessions plus lifetime access to session recordings, code notebooks, and community doubt-resolution channels."
+    },
+    {
+      "question": "What is the refund and batch transfer policy?",
+      "answer": "You can request a 100% refund within 7 days of cohort start if you have attended at most two sessions, or transfer once to an upcoming batch at no extra charge."
+    },
+    {
+      "question": "Are installment or EMI plans available?",
+      "answer": "Yes. Every program supports a 2-part split payment or 3-month no-cost EMI. Request a callback through the inquiry form to receive the payment link."
+    },
+    {
+      "question": "How do I enroll or book a free counseling call?",
+      "answer": "Fill out the inquiry form on this page with your name, email, phone number, and preferred program. An advisor will reach out within one business day."
+    }
+  ],
+  "contact": {
+    "email": "admissions@apexaiacademy.example",
+    "phone": "+91 80 4123 7890",
+    "hours": "Monday to Saturday, 10:00 AM to 7:00 PM IST",
+    "location": "Bengaluru, India (Live Online Cohorts Across India)"
+  }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ business_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">{{ business_name[:1] | upper }}</span>
+        <span class="brand-text">
+          <span class="brand-name">{{ business_name }}</span>
+          <span class="brand-sub">AI &amp; Automation Assistant</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        {% block nav_links %}
+        <a href="/#assistant-workspace">Assistant</a>
+        <a href="/#programs">Programs</a>
+        <a href="/admin" class="nav-cta">Admin Portal</a>
+        {% endblock %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; {{ business_name }} &mdash; AI-Powered Business Automation Assistant</p>
+      <p class="footer-note">Sample training academy catalog &middot; Built with FastAPI, SQLite, and Gemini</p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

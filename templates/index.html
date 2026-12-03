@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}{{ business_name }} — AI Assistant &amp; Program Inquiry{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Live Admissions Assistant Online</span>
+      </div>
+      <h1>Instant Answers &amp; Personalized Program Guidance</h1>
+      <p class="hero-subtitle">{{ tagline }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#lead-form-card">Request a Callback</a>
+        <span class="hero-meta">Monthly cohorts &middot; 3-month no-cost EMI available</span>
+      </div>
+    </div>
+
+    <div class="hero-metrics" aria-label="Platform highlights">
+      <a href="#programs" class="metric-card">
+        <span class="metric-label">Programs</span>
+        <strong class="metric-value">{{ courses | length }} Tracks</strong>
+        <span class="metric-sub">8&ndash;16 Weeks Live</span>
+      </a>
+      <a href="#assistant-workspace" class="metric-card">
+        <span class="metric-label">AI Response</span>
+        <strong class="metric-value">&lt; 2 sec</strong>
+        <span class="metric-sub">Knowledge-Base Grounded</span>
+      </a>
+      <a href="#lead-form-card" class="metric-card metric-card-wide">
+        <div>
+          <span class="metric-wide-title">Instant Email Confirmation</span>
+          <span class="metric-wide-sub">Automated advisor alert &amp; applicant receipt</span>
+        </div>
+        <span class="metric-pill">Active</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="track-selector" class="track-strip" aria-label="Quick program selector">
+  <div class="container">
+    <div class="track-strip-header">
+      <span class="track-strip-title">1. Click a track to preview &amp; pre-fill your inquiry</span>
+      <span id="selected-track-hint" class="track-strip-hint">Select any track below</span>
+    </div>
+
+    <div class="track-grid">
+      {% for course in courses %}
+      <button
+        type="button"
+        class="track-card"
+        data-course-name="{{ course.name }}"
+        aria-pressed="false"
+      >
+        <div class="track-card-top">
+          <span class="track-duration">{{ course.duration.split('(')[0].strip() }}</span>
+          <span class="track-fee">{{ course.fee_inr.split('(')[0].strip() }}</span>
+        </div>
+        <strong class="track-name">{{ course.name }}</strong>
+        <span class="track-summary">{{ course.syllabus[:2] | join(' • ') }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="assistant-workspace" class="section">
+  <div class="container">
+    <div class="workspace-grid">
+      <article class="card chat-card chat-card-studio" aria-labelledby="chat-heading">
+        <div class="chat-studio-header">
+          <div>
+            <h2 id="chat-heading">Ask Our AI Assistant</h2>
+            <p class="chat-studio-sub">Grounded in verified academy data &amp; 6-message context</p>
+          </div>
+          <span class="chat-online-badge">Online</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+          <div class="chat-row chat-row-bot">
+            <div class="chat-bubble chat-bubble-bot">
+              Hello! Welcome to {{ business_name }}. Ask me about our AI, Data Science, or Automation programs, fees in INR, syllabus, or enrollment.
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-composer-area">
+          <div class="quick-prompts" aria-label="Suggested questions">
+            <button type="button" class="chip-btn" data-question="What courses do you offer and what are the fees?">Courses &amp; Fees</button>
+            <button type="button" class="chip-btn" data-question="Do you offer EMI or installment options?">EMI Options</button>
+            <button type="button" class="chip-btn" data-question="What is the refund and batch transfer policy?">Refund Policy</button>
+            <button type="button" class="chip-btn" data-question="Do I get a certificate and placement support?">Certificate &amp; Placement</button>
+          </div>
+
+          <form id="chat-form" class="chat-form" novalidate>
+            <label for="chat-input" class="sr-only">Type your question</label>
+            <input
+              id="chat-input"
+              name="message"
+              type="text"
+              maxlength="1000"
+              placeholder="Ask about fees, duration, syllabus..."
+              autocomplete="off"
+              required
+            >
+            <button id="chat-submit" type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </article>
+
+      <article id="lead-form-card" class="card form-card form-card-accent" aria-labelledby="lead-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="lead-heading">Enroll or Request a Callback</h2>
+            <p class="card-subtitle">Share your details and receive an automatic confirmation email.</p>
+          </div>
+        </div>
+
+        <div id="lead-alert" class="alert hidden" role="status" aria-live="polite"></div>
+
+        <form id="lead-form" class="lead-form" novalidate>
+          <div class="form-group">
+            <label for="lead-name">Full Name <span aria-hidden="true">*</span></label>
+            <input id="lead-name" name="name" type="text" minlength="2" maxlength="80" placeholder="Aarav Sharma" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lead-email">Email Address <span aria-hidden="true">*</span></label>
+              <input id="lead-email" name="email" type="email" placeholder="aarav@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="lead-phone">Phone Number <span aria-hidden="true">*</span></label>
+              <input id="lead-phone" name="phone" type="tel" minlength="10" maxlength="20" placeholder="+91 9876543210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-interest">Program of Interest <span aria-hidden="true">*</span></label>
+            <select id="lead-interest" name="interest" required>
+              <option value="">Select a program...</option>
+              {% for course_name in course_names %}
+              <option value="{{ course_name }}">{{ course_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-message">Questions or Preferred Batch (optional)</label>
+            <textarea id="lead-message" name="message" rows="3" maxlength="1000" placeholder="Tell us your background or preferred callback time..."></textarea>
+          </div>
+
+          <!-- Honeypot field to catch automated bots without affecting real visitors -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="lead-website">Website</label>
+            <input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button id="lead-submit" type="submit" class="btn btn-primary btn-full">Submit Inquiry</button>
+        </form>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="section section-tint">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Detailed Program Catalog</h2>
+      <p>Sample academy curriculum powering the assistant's knowledge base.</p>
+    </div>
+
+    <div class="programs-grid">
+      {% for course in courses %}
+      <article class="card program-card">
+        <div class="program-card-top">
+          <h3>{{ course.name }}</h3>
+          <p class="program-meta"><strong>Duration:</strong> {{ course.duration }}</p>
+          <p class="program-meta"><strong>Fee:</strong> {{ course.fee_inr }}</p>
+          <p class="program-meta"><strong>Eligibility:</strong> {{ course.eligibility }}</p>
+          <ul class="syllabus-list">
+            {% for topic in course.syllabus %}
+            <li>{{ topic }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline-navy btn-sm select-program-btn"
+          data-course-name="{{ course.name }}"
+        >Select This Program</button>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if contact %}
+    <div class="contact-strip card">
+      <div><strong>Admissions Email:</strong> {{ contact.email }}</div>
+      <div><strong>Phone:</strong> {{ contact.phone }}</div>
+      <div><strong>Hours:</strong> {{ contact.hours }}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/chat.js') }}"></script>
+{% endblock %}

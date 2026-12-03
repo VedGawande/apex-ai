@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">AI-Powered Business Automation Assistant Architecture</title>
+  <desc id="arch-desc">Data flow diagram from Browser UI through FastAPI to LLM/Gemini, Knowledge Base, Automation Module, SQLite, and Gmail SMTP.</desc>
+
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0A1F44"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2F5FC4"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1120" height="640" fill="#FFFFFF"/>
+
+  <!-- Top Banner -->
+  <rect x="24" y="20" width="1072" height="58" rx="8" fill="#0A1F44"/>
+  <text x="48" y="55" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">
+    AI-Powered Business Automation Assistant — System Architecture
+  </text>
+
+  <!-- Browser Column -->
+  <rect x="24" y="110" width="230" height="470" rx="10" fill="#EEF2F9" stroke="#D5DDEC" stroke-width="2"/>
+  <rect x="24" y="110" width="230" height="42" rx="10" fill="#14306B"/>
+  <text x="139" y="137" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">
+    Browser (Jinja2 + JS)
+  </text>
+
+  <rect x="42" y="172" width="194" height="104" rx="8" fill="#FFFFFF" stroke="#D5DDEC" stroke-width="1.5"/>
+  <text x="139" y="198" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Chat Widget</text>
+  <text x="139" y="220" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">Session ID + question</text>
+  <text x="139" y="238" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">Typing state + line breaks</text>
+  <text x="139" y="258" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#2F5FC4">static/js/chat.js</text>
+
+  <rect x="42" y="298" width="194" height="114" rx="8" fill="#FFFFFF" stroke="#D5DDEC" stroke-width="1.5"/>
+  <text x="139" y="324" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Lead Capture Form</text>
+  <text x="139" y="346" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">Name, email, phone, course</text>
+  <text x="139" y="364" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">Hidden honeypot field</text>
+  <text x="139" y="388" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#2F5FC4">templates/index.html</text>
+
+  <rect x="42" y="434" width="194" height="122" rx="8" fill="#FFFFFF" stroke="#D5DDEC" stroke-width="1.5"/>
+  <text x="139" y="460" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Admin Dashboard</text>
+  <text x="139" y="482" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">KPI cards, leads, CSV export</text>
+  <text x="139" y="500" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">Chat &amp; automation log tabs</text>
+  <text x="139" y="524" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#2F5FC4">Signed Cookie Session</text>
+
+  <!-- FastAPI Core -->
+  <rect x="370" y="150" width="235" height="390" rx="10" fill="#0A1F44"/>
+  <text x="487" y="184" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">
+    FastAPI Application
+  </text>
+  <text x="487" y="205" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#EEF2F9">
+    app/main.py (Python 3.11)
+  </text>
+
+  <rect x="390" y="226" width="195" height="62" rx="6" fill="#14306B" stroke="#2F5FC4" stroke-width="1"/>
+  <text x="487" y="251" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">POST /api/chat</text>
+  <text x="487" y="271" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#EEF2F9">6-message history + reply</text>
+
+  <rect x="390" y="304" width="195" height="72" rx="6" fill="#14306B" stroke="#2F5FC4" stroke-width="1"/>
+  <text x="487" y="329" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">POST /api/leads</text>
+  <text x="487" y="348" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#EEF2F9">Pydantic + honeypot + 5/hr</text>
+  <text x="487" y="364" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#EEF2F9">rate limit + BackgroundTask</text>
+
+  <rect x="390" y="392" width="195" height="68" rx="6" fill="#14306B" stroke="#2F5FC4" stroke-width="1"/>
+  <text x="487" y="417" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">/admin &amp; /api/admin/*</text>
+  <text x="487" y="436" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#EEF2F9">itsdangerous cookie guard</text>
+  <text x="487" y="451" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#EEF2F9">Search, PATCH status, CSV</text>
+
+  <rect x="390" y="476" width="195" height="44" rx="6" fill="#FFFFFF"/>
+  <text x="487" y="503" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0A1F44">GET /health (uptime ping)</text>
+
+  <!-- Right Top: LLM & Knowledge -->
+  <rect x="705" y="108" width="180" height="100" rx="8" fill="#EEF2F9" stroke="#2F5FC4" stroke-width="1.5"/>
+  <text x="795" y="135" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">LLM Module</text>
+  <text x="795" y="156" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">app/llm.py</text>
+  <text x="795" y="176" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#1B2540">Model + fallback list</text>
+  <text x="795" y="193" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#2F5FC4">404/429/5xx retry</text>
+
+  <rect x="935" y="108" width="160" height="100" rx="8" fill="#0A1F44"/>
+  <text x="1015" y="142" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Gemini API</text>
+  <text x="1015" y="164" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#EEF2F9">HTTPS (httpx)</text>
+  <text x="1015" y="184" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#EEF2F9">GEMINI_API_KEY</text>
+
+  <rect x="705" y="242" width="390" height="86" rx="8" fill="#FFFFFF" stroke="#D5DDEC" stroke-width="2"/>
+  <text x="900" y="270" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Knowledge Base (app/knowledge.py)</text>
+  <text x="900" y="291" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">knowledge_base.json — courses, fees (INR), FAQs, contact</text>
+  <text x="900" y="311" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#2F5FC4">Top 3-4 keyword matches + fallback source="knowledge_base"</text>
+
+  <!-- Right Bottom: Automation, SQLite, SMTP -->
+  <rect x="705" y="366" width="180" height="122" rx="8" fill="#EEF2F9" stroke="#2F5FC4" stroke-width="1.5"/>
+  <text x="795" y="394" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Automation Module</text>
+  <text x="795" y="415" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">app/automation.py</text>
+  <text x="795" y="436" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#1B2540">1. Save lead</text>
+  <text x="795" y="453" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#1B2540">2. Notify admin</text>
+  <text x="795" y="470" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#1B2540">3. Confirm lead + logs</text>
+
+  <rect x="935" y="366" width="160" height="100" rx="8" fill="#FFFFFF" stroke="#0A1F44" stroke-width="2"/>
+  <text x="1015" y="395" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0A1F44">Gmail SMTP</text>
+  <text x="1015" y="417" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#1B2540">STARTTLS / App Pass</text>
+  <text x="1015" y="437" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#2F5FC4">Skips gracefully if unset</text>
+
+  <rect x="705" y="514" width="390" height="86" rx="8" fill="#0A1F44"/>
+  <text x="900" y="542" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">SQLite Database (data/app.db)</text>
+  <text x="900" y="564" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#EEF2F9">Tables: leads | chat_logs | automation_logs</text>
+  <text x="900" y="584" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#EEF2F9">Parameterized queries only (app/database.py)</text>
+
+  <!-- Arrows: Browser <-> FastAPI -->
+  <line x1="254" y1="224" x2="386" y2="256" stroke="#0A1F44" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="318" y="226" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#0A1F44">JSON question</text>
+
+  <line x1="254" y1="355" x2="386" y2="340" stroke="#0A1F44" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="318" y="335" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#0A1F44">Lead payload</text>
+
+  <line x1="254" y1="490" x2="386" y2="430" stroke="#2F5FC4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="318" y="476" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#2F5FC4">Cookie + filters</text>
+
+  <!-- Arrows: FastAPI -> LLM / KB -->
+  <line x1="585" y1="248" x2="701" y2="162" stroke="#0A1F44" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="642" y="185" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#0A1F44">Prompt + history</text>
+
+  <line x1="585" y1="266" x2="701" y2="282" stroke="#2F5FC4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="644" y="294" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#2F5FC4">Query keywords</text>
+
+  <!-- LLM <-> Gemini & KB -->
+  <line x1="885" y1="158" x2="931" y2="158" stroke="#0A1F44" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="908" y="146" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#0A1F44">JSON</text>
+
+  <line x1="795" y1="208" x2="795" y2="238" stroke="#2F5FC4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="845" y="228" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#2F5FC4">Top 3-4 / fallback</text>
+
+  <!-- FastAPI -> Automation -> SMTP / SQLite -->
+  <line x1="585" y1="346" x2="701" y2="416" stroke="#0A1F44" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="645" y="368" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#0A1F44">BackgroundTask</text>
+
+  <line x1="885" y1="416" x2="931" y2="416" stroke="#0A1F44" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="908" y="405" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#0A1F44">Emails</text>
+
+  <line x1="795" y1="488" x2="795" y2="510" stroke="#0A1F44" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <!-- FastAPI -> SQLite directly for chats & admin queries -->
+  <path d="M 585 432 L 642 432 L 642 558 L 701 558" fill="none" stroke="#2F5FC4" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="635" y="546" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#2F5FC4">SQL queries</text>
+</svg>

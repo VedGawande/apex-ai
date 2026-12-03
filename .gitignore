@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment & secrets
+.env
+
+# SQLite database files (keep directory via data/.gitkeep)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite*
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

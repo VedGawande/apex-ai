@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login — {{ business_name }}{% endblock %}
+
+{% block nav_links %}
+<a href="/">Back to Site</a>
+{% endblock %}
+
+{% block content %}
+<section class="section auth-section">
+  <div class="container auth-container">
+    <article class="card auth-card">
+      <div class="auth-header">
+        <p class="auth-eyebrow">{{ business_name }}</p>
+        <h1>Admin Dashboard Sign In</h1>
+        <p class="card-subtitle">Enter the administrator password to manage leads and logs.</p>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" action="/admin/login" class="lead-form">
+        <div class="form-group">
+          <label for="admin-password">Admin Password</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            autofocus
+          >
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    </article>
+  </div>
+</section>
+{% endblock %}

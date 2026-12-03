@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard — {{ business_name }}{% endblock %}
+
+{% block nav_links %}
+<a href="/">Public Site</a>
+<form method="post" action="/admin/logout" class="inline-form">
+  <button type="submit" class="btn btn-primary btn-sm">Sign Out</button>
+</form>
+{% endblock %}
+
+{% block content %}
+<section class="hero hero-compact">
+  <div class="container hero-compact-inner">
+    <div>
+      <p class="hero-eyebrow">{{ business_name }}</p>
+      <h1>Operations &amp; Lead Dashboard</h1>
+    </div>
+    <button id="refresh-dashboard" type="button" class="btn btn-light">Refresh Data</button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stats-grid" aria-label="Key metrics">
+      <article class="card stat-card">
+        <span class="stat-label">Total Leads</span>
+        <strong id="stat-total-leads" class="stat-value">{{ stats.total_leads }}</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">New Leads</span>
+        <strong id="stat-new-leads" class="stat-value">{{ stats.new_leads }}</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Leads Today (UTC)</span>
+        <strong id="stat-leads-today" class="stat-value">{{ stats.leads_today }}</strong>
+      </article>
+      <article class="card stat-card">
+        <span class="stat-label">Total Chats</span>
+        <strong id="stat-total-chats" class="stat-value">{{ stats.total_chats }}</strong>
+      </article>
+    </div>
+
+    <div class="tabs-bar" role="tablist" aria-label="Dashboard sections">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="leads">Leads</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="chats">Chat Logs</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="automation">Automation Logs</button>
+    </div>
+
+    <div id="admin-feedback" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <section id="tab-leads" class="card tab-panel">
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <label for="lead-search" class="sr-only">Search leads</label>
+          <input id="lead-search" type="search" placeholder="Search name, email, phone, program...">
+
+          <label for="lead-status-filter" class="sr-only">Filter by status</label>
+          <select id="lead-status-filter">
+            <option value="">All Statuses</option>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+
+        <a id="export-csv-btn" href="/api/admin/leads/export" class="btn btn-primary">Export CSV</a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Contact</th>
+              <th>Program</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Created (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody">
+            <tr><td colspan="7" class="empty-cell">Loading leads...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-chats" class="card tab-panel hidden">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Session</th>
+              <th>User Message</th>
+              <th>Assistant Reply</th>
+              <th>Source</th>
+              <th>Created (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="chats-tbody">
+            <tr><td colspan="6" class="empty-cell">Loading chat logs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-automation" class="card tab-panel hidden">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Lead</th>
+              <th>Step</th>
+              <th>Status</th>
+              <th>Detail</th>
+              <th>Created (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="automation-tbody">
+            <tr><td colspan="6" class="empty-cell">Loading automation logs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/admin.js') }}"></script>
+{% endblock %}
