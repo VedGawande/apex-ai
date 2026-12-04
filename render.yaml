@@ -33,3 +33,5 @@ services:
         sync: false
       - key: ADMIN_EMAIL
         sync: false
+      - key: EMAIL_WEBHOOK_URL
+        sync: false

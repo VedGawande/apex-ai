@@ -31,6 +31,7 @@ class Settings:
     smtp_user: str
     smtp_password: str
     admin_email: str
+    email_webhook_url: str = ""
     rate_limit_max_requests: int = 5
     rate_limit_window_seconds: int = 3600
 
@@ -44,6 +45,11 @@ class Settings:
             and self.smtp_password
             and self.admin_email
         )
+
+    @property
+    def is_email_configured(self) -> bool:
+        """Return True when either HTTPS webhook relay or SMTP is configured."""
+        return bool(self.email_webhook_url or self.is_smtp_configured)
 
     @property
     def all_gemini_models(self) -> list[str]:
@@ -88,4 +94,5 @@ def load_settings() -> Settings:
         smtp_user=os.getenv("SMTP_USER", "").strip(),
         smtp_password=os.getenv("SMTP_PASSWORD", "").strip(),
         admin_email=os.getenv("ADMIN_EMAIL", "").strip(),
+        email_webhook_url=os.getenv("EMAIL_WEBHOOK_URL", "").strip(),
     )

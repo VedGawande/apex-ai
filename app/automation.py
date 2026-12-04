@@ -4,6 +4,7 @@ from email.message import EmailMessage
 import logging
 import smtplib
 from typing import Any
+import httpx
 
 from app.config import Settings
 from app.database import log_automation_step
@@ -39,6 +40,30 @@ def _send_smtp_email(
         server.send_message(msg)
 
 
+def _send_webhook_email(
+    settings: Settings,
+    *,
+    to_email: str,
+    subject: str,
+    body: str,
+) -> None:
+    """Send an email over HTTPS port 443 via a configured relay (e.g. Google Apps Script)."""
+    response = httpx.post(
+        settings.email_webhook_url,
+        json={"to": to_email, "subject": subject, "body": body},
+        timeout=15.0,
+        follow_redirects=True,
+    )
+    if response.status_code >= 400:
+        raise RuntimeError(f"HTTP {response.status_code}: {response.text[:200]}")
+    try:
+        data = response.json()
+    except ValueError:
+        return
+    if isinstance(data, dict) and data.get("ok") is False:
+        raise RuntimeError(str(data.get("error") or "Email webhook rejected request"))
+
+
 def _run_email_step(
     *,
     settings: Settings,
@@ -49,7 +74,7 @@ def _run_email_step(
     body: str,
 ) -> None:
     """Execute one email step safely and record success, skipped, or failed."""
-    if not settings.is_smtp_configured:
+    if not settings.is_email_configured:
         log_automation_step(
             settings.database_path,
             lead_id=lead_id,
@@ -59,19 +84,39 @@ def _run_email_step(
         )
         return
 
-    try:
-        _send_smtp_email(
-            settings,
-            to_email=to_email,
-            subject=subject,
-            body=body,
+    if not to_email:
+        log_automation_step(
+            settings.database_path,
+            lead_id=lead_id,
+            step=step_name,
+            status="skipped",
+            detail="Recipient email not configured; step skipped.",
         )
+        return
+
+    use_webhook = bool(settings.email_webhook_url)
+    transport_label = "HTTPS webhook" if use_webhook else "SMTP"
+    try:
+        if use_webhook:
+            _send_webhook_email(
+                settings,
+                to_email=to_email,
+                subject=subject,
+                body=body,
+            )
+        else:
+            _send_smtp_email(
+                settings,
+                to_email=to_email,
+                subject=subject,
+                body=body,
+            )
         log_automation_step(
             settings.database_path,
             lead_id=lead_id,
             step=step_name,
             status="success",
-            detail=f"Email sent to {to_email}.",
+            detail=f"Email sent to {to_email} via {transport_label}.",
         )
     except Exception as exc:
         logger.exception("Automation step %s failed for lead %s", step_name, lead_id)
@@ -80,7 +125,7 @@ def _run_email_step(
             lead_id=lead_id,
             step=step_name,
             status="failed",
-            detail=f"SMTP error: {exc}",
+            detail=f"{transport_label} error: {exc}",
         )
 
 
